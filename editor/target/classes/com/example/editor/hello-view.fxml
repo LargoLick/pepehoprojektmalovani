@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.editor.HelloController" prefWidth="800" prefHeight="600">
+
+    <top>
+        <VBox>
+            <MenuBar>
+                <Menu text="Soubor">
+                    <MenuItem text="Otevřít obrázek" onAction="#onOpen"/>
+                    <MenuItem text="Uložit jako" onAction="#onSave"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Vypnout apliakci" onAction="#onExit"/>
+                </Menu>
+                <Menu text="Funkce">
+                    <MenuItem text="Generovat RGB" onAction="#onGenerateRGB"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Filtr: Negativ" onAction="#onNegative"/>
+                    <MenuItem text="Filtr: Černá a bílá" onAction="#onThreshold"/>
+                </Menu>
+                <Menu text="Nápověda">
+                    <MenuItem text="O aplikaci" onAction="#onAbout"/>
+                </Menu>
+            </MenuBar>
+            <ToolBar>
+                <Button text="Otevřít" onAction="#onOpen"/>
+                <Button text="Uložit" onAction="#onSave"/>
+                <Separator/>
+                <Button text="RGB Generátor" onAction="#onGenerateRGB"/>
+                <Button text="Negativ" onAction="#onNegative"/>
+            </ToolBar>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToHeight="true" fitToWidth="true" style="-fx-background-color: #2b2b2b;">
+            <StackPane fx:id="imageContainer" style="-fx-background-color: #2b2b2b; -fx-padding: 20;">
+                <ImageView fx:id="imageView" preserveRatio="true" pickOnBounds="true" style="-fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.8), 10, 0, 0, 0);"/>
+            </StackPane>
+        </ScrollPane>
+    </center>
+
+    <bottom>
+        <Label text=" Připraveno" style="-fx-padding: 5; -fx-background-color: #ddd;" maxWidth="Infinity"/>
+    </bottom>
+
+</BorderPane>
